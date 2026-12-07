@@ -6,6 +6,7 @@ from datetime import datetime
 from detector import (
     FailedLogin,
     count_by_ip,
+    find_incidents,
     parse_failed_logins,
     read_failed_logins,
 )
@@ -92,6 +93,71 @@ class TestCountByIp(unittest.TestCase):
         failures = read_failed_logins("sample_auth.log", year=2026)
         self.assertEqual(count_by_ip(failures),
                          {"203.0.113.66": 20, "198.51.100.77": 6})
+
+
+def failures_at(ip, times):
+    return [FailedLogin(t, "root", ip) for t in times]
+
+
+class TestFindIncidents(unittest.TestCase):
+    def flagged_ips(self, failures, **rule):
+        return [incident.ip for incident in find_incidents(failures, **rule)]
+
+    def test_five_quick_failures_are_flagged(self):
+        failures = failures_at("203.0.113.1", [at(0), at(1), at(2), at(3), at(4)])
+        self.assertEqual(self.flagged_ips(failures), ["203.0.113.1"])
+
+    def test_four_quick_failures_are_not_flagged(self):
+        failures = failures_at("203.0.113.1", [at(0), at(1), at(2), at(3)])
+        self.assertEqual(self.flagged_ips(failures), [])
+
+    def test_five_failures_spread_out_are_not_flagged(self):
+        # 5 failures, 3 minutes apart: never 5 inside one 10-minute window
+        failures = failures_at("203.0.113.1", [at(0), at(3), at(6), at(9), at(12)])
+        self.assertEqual(self.flagged_ips(failures), [])
+
+    def test_window_edge(self):
+        # First to last just under 10 minutes -> flagged
+        inside = failures_at("203.0.113.1", [at(0), at(2), at(4), at(6), at(9, 59)])
+        self.assertEqual(self.flagged_ips(inside), ["203.0.113.1"])
+        # First to last exactly 10 minutes -> two different windows -> not flagged
+        edge = failures_at("203.0.113.1", [at(0), at(2), at(4), at(6), at(10)])
+        self.assertEqual(self.flagged_ips(edge), [])
+
+    def test_burst_in_middle_of_slow_failures(self):
+        slow = [at(0), at(20), at(40)]
+        burst = [at(50, s) for s in (0, 10, 20, 30, 40)]
+        failures = failures_at("203.0.113.1", slow + burst)
+        incidents = find_incidents(failures)
+        self.assertEqual(len(incidents), 1)
+        self.assertEqual(incidents[0].peak_count, 5)
+        self.assertEqual(incidents[0].peak_start, at(50, 0))
+        self.assertEqual(len(incidents[0].failures), 8)
+
+    def test_out_of_order_lines_still_work(self):
+        failures = failures_at("203.0.113.1", [at(4), at(0), at(3), at(1), at(2)])
+        self.assertEqual(self.flagged_ips(failures), ["203.0.113.1"])
+
+    def test_ips_are_judged_separately(self):
+        failures = (failures_at("203.0.113.1", [at(0), at(1), at(2)])
+                    + failures_at("203.0.113.2", [at(0), at(1), at(2)]))
+        self.assertEqual(self.flagged_ips(failures), [])
+
+    def test_custom_threshold_and_window(self):
+        failures = failures_at("203.0.113.1", [at(0), at(3), at(6)])
+        self.assertEqual(self.flagged_ips(failures, threshold=3, window_minutes=10),
+                         ["203.0.113.1"])
+        self.assertEqual(self.flagged_ips(failures, threshold=3, window_minutes=5), [])
+
+    def test_sample_log_flags_attacker_only(self):
+        failures = read_failed_logins("sample_auth.log", year=2026)
+        incidents = find_incidents(failures)
+        self.assertEqual([i.ip for i in incidents], ["203.0.113.66"])
+        self.assertEqual(incidents[0].peak_count, 20)
+
+    def test_slow_mistyper_emma_is_not_flagged(self):
+        failures = read_failed_logins("sample_auth.log", year=2026)
+        self.assertNotIn("198.51.100.77", [i.ip for i in find_incidents(failures)])
 
 
 if __name__ == "__main__":
