@@ -1,6 +1,8 @@
 """Brute-force login detector: reads a Linux SSH auth log and flags suspicious IPs."""
 
+import argparse
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from typing import NamedTuple
@@ -84,3 +86,69 @@ def find_incidents(failures, threshold=5, window_minutes=10):
 
     incidents.sort(key=lambda i: i.peak_start)
     return incidents
+
+
+TIME_FORMAT = "%d %b %Y %H:%M:%S"
+
+
+def _duration(delta):
+    minutes, seconds = divmod(int(delta.total_seconds()), 60)
+    return f"{minutes} min {seconds} s"
+
+
+def format_report(incidents, total_failures, threshold=5, window_minutes=10):
+    """Build the plain-text incident report."""
+    lines = [
+        "BRUTE-FORCE LOGIN REPORT",
+        "=" * 60,
+        f"Rule: {threshold} or more failed logins from one IP within "
+        f"{window_minutes} minutes",
+        f"Failed logins read:   {total_failures}",
+        f"Suspicious IPs found: {len(incidents)}",
+    ]
+    if not incidents:
+        lines += ["", "No suspicious activity found."]
+
+    for number, incident in enumerate(incidents, start=1):
+        first = incident.failures[0].time
+        last = incident.failures[-1].time
+        users = Counter(f.user for f in incident.failures).most_common()
+        user_list = ", ".join(f"{name} ({count})" for name, count in users)
+        lines += [
+            "",
+            f"INCIDENT {number}: {incident.ip}",
+            "-" * 60,
+            f"  Total:          {len(incident.failures)} failed logins",
+            f"  First seen:     {first.strftime(TIME_FORMAT)}",
+            f"  Last seen:      {last.strftime(TIME_FORMAT)}",
+            f"  Lasted:         {_duration(last - first)}",
+            f"  Busiest burst:  {incident.peak_count} failures within "
+            f"{window_minutes} minutes, from {incident.peak_start.strftime(TIME_FORMAT)}",
+            f"  Usernames tried ({len(users)}): {user_list}",
+        ]
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Flag IPs with too many failed SSH logins in a short time.")
+    parser.add_argument("logfile", help="path to an SSH auth log, e.g. sample_auth.log")
+    parser.add_argument("--threshold", type=int, default=5,
+                        help="failures needed to flag an IP (default: 5)")
+    parser.add_argument("--window", type=int, default=10,
+                        help="window length in minutes (default: 10)")
+    args = parser.parse_args(argv)
+
+    try:
+        failures = read_failed_logins(args.logfile)
+    except OSError as error:
+        print(f"Could not read {args.logfile}: {error.strerror}")
+        return 1
+
+    incidents = find_incidents(failures, args.threshold, args.window)
+    print(format_report(incidents, len(failures), args.threshold, args.window))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

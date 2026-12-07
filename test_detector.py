@@ -1,12 +1,16 @@
 """Tests for detector.py. Run with: python -m unittest -v"""
 
+import io
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime
 
 from detector import (
     FailedLogin,
     count_by_ip,
     find_incidents,
+    format_report,
+    main,
     parse_failed_logins,
     read_failed_logins,
 )
@@ -158,6 +162,54 @@ class TestFindIncidents(unittest.TestCase):
     def test_slow_mistyper_emma_is_not_flagged(self):
         failures = read_failed_logins("sample_auth.log", year=2026)
         self.assertNotIn("198.51.100.77", [i.ip for i in find_incidents(failures)])
+
+
+class TestReport(unittest.TestCase):
+    def setUp(self):
+        failures = read_failed_logins("sample_auth.log", year=2026)
+        self.report = format_report(find_incidents(failures), total_failures=len(failures))
+
+    def test_report_names_attacker_but_not_emma(self):
+        self.assertIn("203.0.113.66", self.report)
+        self.assertNotIn("198.51.100.77", self.report)
+
+    def test_report_shows_key_facts(self):
+        self.assertIn("Suspicious IPs found: 1", self.report)
+        self.assertIn("Failed logins read:   26", self.report)
+        self.assertIn("20 failed logins", self.report)
+        self.assertIn("07 Dec 2026 14:21:04", self.report)   # first seen
+        self.assertIn("07 Dec 2026 14:23:29", self.report)   # last seen
+        self.assertIn("2 min 25 s", self.report)             # how long it lasted
+        self.assertIn("root (5)", self.report)               # most-tried username
+
+    def test_report_states_the_rule(self):
+        self.assertIn("5 or more failed logins from one IP within 10 minutes", self.report)
+
+    def test_report_with_nothing_flagged(self):
+        report = format_report([], total_failures=3)
+        self.assertIn("Suspicious IPs found: 0", report)
+        self.assertIn("No suspicious activity", report)
+
+    def test_main_prints_report(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            exit_code = main(["sample_auth.log"])
+        self.assertEqual(exit_code, 0)
+        self.assertIn("203.0.113.66", output.getvalue())
+
+    def test_main_with_custom_rule(self):
+        # With a threshold of 30, not even the attacker (20) is flagged.
+        output = io.StringIO()
+        with redirect_stdout(output):
+            main(["sample_auth.log", "--threshold", "30"])
+        self.assertIn("Suspicious IPs found: 0", output.getvalue())
+
+    def test_main_missing_file(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            exit_code = main(["no_such_file.log"])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("Could not read", output.getvalue())
 
 
 if __name__ == "__main__":
