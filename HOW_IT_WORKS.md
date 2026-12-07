@@ -1,0 +1,1 @@
+This is a brute-force login detector. It reads an SSH log file and flags any IP address that has 5 or more failed logins within any 10-minute window. It only prints a report on the screen; it does not block anyone.
