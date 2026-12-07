@@ -1,0 +1,207 @@
+Dec  7 06:00:00 webserver01 CRON[20288]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 06:00:01 webserver01 CRON[20288]: pam_unix(cron:session): session closed for user root
+Dec  7 06:27:19 webserver01 sshd[20020]: Accepted publickey for alice from 192.0.2.10 port 48024 ssh2: RSA SHA256:Ntp3FaBNfBMohNkyAxrVJ7UFF0lyth8Xizm1jrCOREO
+Dec  7 06:27:19 webserver01 sshd[20020]: pam_unix(sshd:session): session opened for user alice(uid=1010) by (uid=0)
+Dec  7 06:27:20 webserver01 systemd-logind[612]: New session 220 of user alice.
+Dec  7 06:30:00 webserver01 CRON[20298]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 06:30:01 webserver01 CRON[20298]: pam_unix(cron:session): session closed for user root
+Dec  7 06:44:19 webserver01 sshd[20020]: Received disconnect from 192.0.2.10 port 48024:11: disconnected by user
+Dec  7 06:44:19 webserver01 sshd[20020]: Disconnected from user alice 192.0.2.10 port 48024
+Dec  7 06:44:19 webserver01 sshd[20020]: pam_unix(sshd:session): session closed for user alice
+Dec  7 06:44:20 webserver01 systemd-logind[612]: Session 220 logged out. Waiting for processes to exit.
+Dec  7 06:55:15 webserver01 sshd[20185]: Accepted publickey for deploy from 198.51.100.50 port 40483 ssh2: RSA SHA256:850KeNYDX9Qwca79isJS8jhuDkf0J7ELkpOH3PkmZkg
+Dec  7 06:55:15 webserver01 sshd[20185]: pam_unix(sshd:session): session opened for user deploy(uid=1003) by (uid=0)
+Dec  7 06:55:16 webserver01 systemd-logind[612]: New session 385 of user deploy.
+Dec  7 07:00:00 webserver01 CRON[20310]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 07:00:01 webserver01 CRON[20310]: pam_unix(cron:session): session closed for user root
+Dec  7 07:33:15 webserver01 sshd[20185]: Received disconnect from 198.51.100.50 port 40483:11: disconnected by user
+Dec  7 07:33:15 webserver01 sshd[20185]: Disconnected from user deploy 198.51.100.50 port 40483
+Dec  7 07:33:15 webserver01 sshd[20185]: pam_unix(sshd:session): session closed for user deploy
+Dec  7 07:33:16 webserver01 systemd-logind[612]: Session 385 logged out. Waiting for processes to exit.
+Dec  7 08:00:00 webserver01 CRON[20315]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 08:00:01 webserver01 CRON[20315]: pam_unix(cron:session): session closed for user root
+Dec  7 08:05:07 webserver01 sshd[20120]: Accepted publickey for carol from 198.51.100.14 port 64604 ssh2: RSA SHA256:QnGac72QfL41SnlJvhwgAUB52zTD26FeEvvHdiQ2aNh
+Dec  7 08:05:07 webserver01 sshd[20120]: pam_unix(sshd:session): session opened for user carol(uid=1029) by (uid=0)
+Dec  7 08:05:08 webserver01 systemd-logind[612]: New session 320 of user carol.
+Dec  7 08:35:07 webserver01 sshd[20120]: Received disconnect from 198.51.100.14 port 64604:11: disconnected by user
+Dec  7 08:35:07 webserver01 sshd[20120]: Disconnected from user carol 198.51.100.14 port 64604
+Dec  7 08:35:07 webserver01 sshd[20120]: pam_unix(sshd:session): session closed for user carol
+Dec  7 08:35:08 webserver01 systemd-logind[612]: Session 320 logged out. Waiting for processes to exit.
+Dec  7 08:45:00 webserver01 CRON[20355]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 08:45:01 webserver01 CRON[20355]: pam_unix(cron:session): session closed for user root
+Dec  7 08:56:29 webserver01 sshd[20250]: Accepted password for dave from 192.0.2.33 port 58077 ssh2
+Dec  7 08:56:29 webserver01 sshd[20250]: pam_unix(sshd:session): session opened for user dave(uid=1016) by (uid=0)
+Dec  7 08:56:30 webserver01 systemd-logind[612]: New session 450 of user dave.
+Dec  7 09:02:15 webserver01 sshd[20976]: Failed password for emma from 198.51.100.77 port 50134 ssh2
+Dec  7 09:02:33 webserver01 sshd[20999]: Accepted password for emma from 198.51.100.77 port 53185 ssh2
+Dec  7 09:02:33 webserver01 sshd[20999]: pam_unix(sshd:session): session opened for user emma(uid=1016) by (uid=0)
+Dec  7 09:02:34 webserver01 systemd-logind[612]: New session 299 of user emma.
+Dec  7 09:13:33 webserver01 sshd[20999]: Received disconnect from 198.51.100.77 port 53185:11: disconnected by user
+Dec  7 09:13:33 webserver01 sshd[20999]: Disconnected from user emma 198.51.100.77 port 53185
+Dec  7 09:13:33 webserver01 sshd[20999]: pam_unix(sshd:session): session closed for user emma
+Dec  7 09:13:34 webserver01 systemd-logind[612]: Session 299 logged out. Waiting for processes to exit.
+Dec  7 09:26:15 webserver01 sshd[21020]: Failed password for emma from 198.51.100.77 port 58166 ssh2
+Dec  7 09:26:25 webserver01 sshd[21049]: Accepted password for emma from 198.51.100.77 port 61788 ssh2
+Dec  7 09:26:25 webserver01 sshd[21049]: pam_unix(sshd:session): session opened for user emma(uid=1016) by (uid=0)
+Dec  7 09:26:26 webserver01 systemd-logind[612]: New session 349 of user emma.
+Dec  7 09:34:25 webserver01 sshd[21049]: Received disconnect from 198.51.100.77 port 61788:11: disconnected by user
+Dec  7 09:34:25 webserver01 sshd[21049]: Disconnected from user emma 198.51.100.77 port 61788
+Dec  7 09:34:25 webserver01 sshd[21049]: pam_unix(sshd:session): session closed for user emma
+Dec  7 09:34:26 webserver01 systemd-logind[612]: Session 349 logged out. Waiting for processes to exit.
+Dec  7 09:43:06 webserver01 sshd[20208]: Accepted publickey for deploy from 198.51.100.50 port 47821 ssh2: RSA SHA256:QIoc56AmiGhfIVEPRbhS8ygpi5G2Q3uJRNVq0fP4Dnz
+Dec  7 09:43:06 webserver01 sshd[20208]: pam_unix(sshd:session): session opened for user deploy(uid=1003) by (uid=0)
+Dec  7 09:43:07 webserver01 systemd-logind[612]: New session 408 of user deploy.
+Dec  7 09:45:00 webserver01 CRON[20367]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 09:45:01 webserver01 CRON[20367]: pam_unix(cron:session): session closed for user root
+Dec  7 09:50:15 webserver01 sshd[21076]: Failed password for emma from 198.51.100.77 port 62194 ssh2
+Dec  7 09:50:34 webserver01 sshd[21115]: Accepted password for emma from 198.51.100.77 port 49861 ssh2
+Dec  7 09:50:34 webserver01 sshd[21115]: pam_unix(sshd:session): session opened for user emma(uid=1016) by (uid=0)
+Dec  7 09:50:35 webserver01 systemd-logind[612]: New session 415 of user emma.
+Dec  7 09:53:06 webserver01 sshd[20208]: Received disconnect from 198.51.100.50 port 47821:11: disconnected by user
+Dec  7 09:53:06 webserver01 sshd[20208]: Disconnected from user deploy 198.51.100.50 port 47821
+Dec  7 09:53:06 webserver01 sshd[20208]: pam_unix(sshd:session): session closed for user deploy
+Dec  7 09:53:07 webserver01 systemd-logind[612]: Session 408 logged out. Waiting for processes to exit.
+Dec  7 09:55:29 webserver01 sshd[20250]: Received disconnect from 192.0.2.33 port 58077:11: disconnected by user
+Dec  7 09:55:29 webserver01 sshd[20250]: Disconnected from user dave 192.0.2.33 port 58077
+Dec  7 09:55:29 webserver01 sshd[20250]: pam_unix(sshd:session): session closed for user dave
+Dec  7 09:55:30 webserver01 systemd-logind[612]: Session 450 logged out. Waiting for processes to exit.
+Dec  7 09:57:34 webserver01 sshd[21115]: Received disconnect from 198.51.100.77 port 49861:11: disconnected by user
+Dec  7 09:57:34 webserver01 sshd[21115]: Disconnected from user emma 198.51.100.77 port 49861
+Dec  7 09:57:34 webserver01 sshd[21115]: pam_unix(sshd:session): session closed for user emma
+Dec  7 09:57:35 webserver01 systemd-logind[612]: Session 415 logged out. Waiting for processes to exit.
+Dec  7 10:14:15 webserver01 sshd[21143]: Failed password for emma from 198.51.100.77 port 57954 ssh2
+Dec  7 10:14:23 webserver01 sshd[21164]: Accepted password for emma from 198.51.100.77 port 46887 ssh2
+Dec  7 10:14:23 webserver01 sshd[21164]: pam_unix(sshd:session): session opened for user emma(uid=1016) by (uid=0)
+Dec  7 10:14:24 webserver01 systemd-logind[612]: New session 464 of user emma.
+Dec  7 10:23:23 webserver01 sshd[21164]: Received disconnect from 198.51.100.77 port 46887:11: disconnected by user
+Dec  7 10:23:23 webserver01 sshd[21164]: Disconnected from user emma 198.51.100.77 port 46887
+Dec  7 10:23:23 webserver01 sshd[21164]: pam_unix(sshd:session): session closed for user emma
+Dec  7 10:23:24 webserver01 systemd-logind[612]: Session 464 logged out. Waiting for processes to exit.
+Dec  7 10:30:00 webserver01 CRON[20378]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 10:30:01 webserver01 CRON[20378]: pam_unix(cron:session): session closed for user root
+Dec  7 10:38:15 webserver01 sshd[21194]: Failed password for emma from 198.51.100.77 port 59004 ssh2
+Dec  7 10:38:32 webserver01 sshd[21217]: Accepted password for emma from 198.51.100.77 port 55236 ssh2
+Dec  7 10:38:32 webserver01 sshd[21217]: pam_unix(sshd:session): session opened for user emma(uid=1016) by (uid=0)
+Dec  7 10:38:33 webserver01 systemd-logind[612]: New session 517 of user emma.
+Dec  7 10:53:32 webserver01 sshd[21217]: Received disconnect from 198.51.100.77 port 55236:11: disconnected by user
+Dec  7 10:53:32 webserver01 sshd[21217]: Disconnected from user emma 198.51.100.77 port 55236
+Dec  7 10:53:32 webserver01 sshd[21217]: pam_unix(sshd:session): session closed for user emma
+Dec  7 10:53:33 webserver01 systemd-logind[612]: Session 517 logged out. Waiting for processes to exit.
+Dec  7 11:00:00 webserver01 CRON[20400]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 11:00:01 webserver01 CRON[20400]: pam_unix(cron:session): session closed for user root
+Dec  7 11:02:15 webserver01 sshd[21248]: Failed password for emma from 198.51.100.77 port 54488 ssh2
+Dec  7 11:02:33 webserver01 sshd[21283]: Accepted password for emma from 198.51.100.77 port 55505 ssh2
+Dec  7 11:02:33 webserver01 sshd[21283]: pam_unix(sshd:session): session opened for user emma(uid=1016) by (uid=0)
+Dec  7 11:02:34 webserver01 systemd-logind[612]: New session 583 of user emma.
+Dec  7 11:10:33 webserver01 sshd[21283]: Received disconnect from 198.51.100.77 port 55505:11: disconnected by user
+Dec  7 11:10:33 webserver01 sshd[21283]: Disconnected from user emma 198.51.100.77 port 55505
+Dec  7 11:10:33 webserver01 sshd[21283]: pam_unix(sshd:session): session closed for user emma
+Dec  7 11:10:34 webserver01 systemd-logind[612]: Session 583 logged out. Waiting for processes to exit.
+Dec  7 11:40:28 webserver01 sshd[20148]: Accepted publickey for carol from 198.51.100.14 port 62009 ssh2: RSA SHA256:obgHNUkONEnO41EOpNI6jdwyLGaactp9GYV1PLbaRP5
+Dec  7 11:40:28 webserver01 sshd[20148]: pam_unix(sshd:session): session opened for user carol(uid=1029) by (uid=0)
+Dec  7 11:40:29 webserver01 systemd-logind[612]: New session 348 of user carol.
+Dec  7 11:45:00 webserver01 CRON[20405]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 11:45:01 webserver01 CRON[20405]: pam_unix(cron:session): session closed for user root
+Dec  7 12:04:19 webserver01 sshd[20219]: Accepted password for dave from 192.0.2.33 port 60876 ssh2
+Dec  7 12:04:19 webserver01 sshd[20219]: pam_unix(sshd:session): session opened for user dave(uid=1016) by (uid=0)
+Dec  7 12:04:20 webserver01 systemd-logind[612]: New session 419 of user dave.
+Dec  7 12:30:00 webserver01 CRON[20421]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 12:30:01 webserver01 CRON[20421]: pam_unix(cron:session): session closed for user root
+Dec  7 12:41:28 webserver01 sshd[20148]: Received disconnect from 198.51.100.14 port 62009:11: disconnected by user
+Dec  7 12:41:28 webserver01 sshd[20148]: Disconnected from user carol 198.51.100.14 port 62009
+Dec  7 12:41:28 webserver01 sshd[20148]: pam_unix(sshd:session): session closed for user carol
+Dec  7 12:41:29 webserver01 systemd-logind[612]: Session 348 logged out. Waiting for processes to exit.
+Dec  7 12:42:19 webserver01 sshd[20219]: Received disconnect from 192.0.2.33 port 60876:11: disconnected by user
+Dec  7 12:42:19 webserver01 sshd[20219]: Disconnected from user dave 192.0.2.33 port 60876
+Dec  7 12:42:19 webserver01 sshd[20219]: pam_unix(sshd:session): session closed for user dave
+Dec  7 12:42:20 webserver01 systemd-logind[612]: Session 419 logged out. Waiting for processes to exit.
+Dec  7 12:55:11 webserver01 sshd[20040]: Accepted publickey for alice from 192.0.2.10 port 54857 ssh2: RSA SHA256:nWWMQ6olKtKX9niq0wOBTQN62ToY4cQPiQk3YN9fFCG
+Dec  7 12:55:11 webserver01 sshd[20040]: pam_unix(sshd:session): session opened for user alice(uid=1010) by (uid=0)
+Dec  7 12:55:12 webserver01 systemd-logind[612]: New session 240 of user alice.
+Dec  7 13:30:00 webserver01 CRON[20439]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 13:30:01 webserver01 CRON[20439]: pam_unix(cron:session): session closed for user root
+Dec  7 13:41:06 webserver01 sshd[20047]: Accepted password for bob from 192.0.2.25 port 52608 ssh2
+Dec  7 13:41:06 webserver01 sshd[20047]: pam_unix(sshd:session): session opened for user bob(uid=1007) by (uid=0)
+Dec  7 13:41:07 webserver01 systemd-logind[612]: New session 247 of user bob.
+Dec  7 14:20:11 webserver01 sshd[20040]: Received disconnect from 192.0.2.10 port 54857:11: disconnected by user
+Dec  7 14:20:11 webserver01 sshd[20040]: Disconnected from user alice 192.0.2.10 port 54857
+Dec  7 14:20:11 webserver01 sshd[20040]: pam_unix(sshd:session): session closed for user alice
+Dec  7 14:20:12 webserver01 systemd-logind[612]: Session 240 logged out. Waiting for processes to exit.
+Dec  7 14:21:04 webserver01 sshd[20578]: Failed password for root from 203.0.113.66 port 53491 ssh2
+Dec  7 14:21:05 webserver01 sshd[20578]: Connection closed by authenticating user root 203.0.113.66 port 53491 [preauth]
+Dec  7 14:21:11 webserver01 sshd[20598]: Invalid user admin from 203.0.113.66 port 45216
+Dec  7 14:21:11 webserver01 sshd[20598]: Failed password for invalid user admin from 203.0.113.66 port 45216 ssh2
+Dec  7 14:21:12 webserver01 sshd[20598]: Connection closed by invalid user admin 203.0.113.66 port 45216 [preauth]
+Dec  7 14:21:17 webserver01 sshd[20625]: Invalid user test from 203.0.113.66 port 41268
+Dec  7 14:21:17 webserver01 sshd[20625]: Failed password for invalid user test from 203.0.113.66 port 41268 ssh2
+Dec  7 14:21:18 webserver01 sshd[20625]: Connection closed by invalid user test 203.0.113.66 port 41268 [preauth]
+Dec  7 14:21:26 webserver01 sshd[20642]: Invalid user oracle from 203.0.113.66 port 46539
+Dec  7 14:21:26 webserver01 sshd[20642]: Failed password for invalid user oracle from 203.0.113.66 port 46539 ssh2
+Dec  7 14:21:27 webserver01 sshd[20642]: Connection closed by invalid user oracle 203.0.113.66 port 46539 [preauth]
+Dec  7 14:21:35 webserver01 sshd[20667]: Invalid user ubuntu from 203.0.113.66 port 50000
+Dec  7 14:21:35 webserver01 sshd[20667]: Failed password for invalid user ubuntu from 203.0.113.66 port 50000 ssh2
+Dec  7 14:21:36 webserver01 sshd[20667]: Connection closed by invalid user ubuntu 203.0.113.66 port 50000 [preauth]
+Dec  7 14:21:42 webserver01 sshd[20684]: Invalid user user from 203.0.113.66 port 40775
+Dec  7 14:21:42 webserver01 sshd[20684]: Failed password for invalid user user from 203.0.113.66 port 40775 ssh2
+Dec  7 14:21:43 webserver01 sshd[20684]: Connection closed by invalid user user 203.0.113.66 port 40775 [preauth]
+Dec  7 14:21:49 webserver01 sshd[20712]: Invalid user postgres from 203.0.113.66 port 50756
+Dec  7 14:21:49 webserver01 sshd[20712]: Failed password for invalid user postgres from 203.0.113.66 port 50756 ssh2
+Dec  7 14:21:50 webserver01 sshd[20712]: Connection closed by invalid user postgres 203.0.113.66 port 50756 [preauth]
+Dec  7 14:21:57 webserver01 sshd[20719]: Invalid user guest from 203.0.113.66 port 49146
+Dec  7 14:21:57 webserver01 sshd[20719]: Failed password for invalid user guest from 203.0.113.66 port 49146 ssh2
+Dec  7 14:21:58 webserver01 sshd[20719]: Connection closed by invalid user guest 203.0.113.66 port 49146 [preauth]
+Dec  7 14:22:05 webserver01 sshd[20754]: Failed password for root from 203.0.113.66 port 53096 ssh2
+Dec  7 14:22:06 webserver01 sshd[20754]: Connection closed by authenticating user root 203.0.113.66 port 53096 [preauth]
+Dec  7 14:22:13 webserver01 sshd[20758]: Invalid user admin from 203.0.113.66 port 43779
+Dec  7 14:22:13 webserver01 sshd[20758]: Failed password for invalid user admin from 203.0.113.66 port 43779 ssh2
+Dec  7 14:22:14 webserver01 sshd[20758]: Connection closed by invalid user admin 203.0.113.66 port 43779 [preauth]
+Dec  7 14:22:21 webserver01 sshd[20772]: Invalid user ftpuser from 203.0.113.66 port 59024
+Dec  7 14:22:21 webserver01 sshd[20772]: Failed password for invalid user ftpuser from 203.0.113.66 port 59024 ssh2
+Dec  7 14:22:22 webserver01 sshd[20772]: Connection closed by invalid user ftpuser 203.0.113.66 port 59024 [preauth]
+Dec  7 14:22:29 webserver01 sshd[20777]: Invalid user pi from 203.0.113.66 port 43552
+Dec  7 14:22:29 webserver01 sshd[20777]: Failed password for invalid user pi from 203.0.113.66 port 43552 ssh2
+Dec  7 14:22:30 webserver01 sshd[20777]: Connection closed by invalid user pi 203.0.113.66 port 43552 [preauth]
+Dec  7 14:22:38 webserver01 sshd[20802]: Failed password for root from 203.0.113.66 port 63872 ssh2
+Dec  7 14:22:39 webserver01 sshd[20802]: Connection closed by authenticating user root 203.0.113.66 port 63872 [preauth]
+Dec  7 14:22:46 webserver01 sshd[20832]: Invalid user support from 203.0.113.66 port 59864
+Dec  7 14:22:46 webserver01 sshd[20832]: Failed password for invalid user support from 203.0.113.66 port 59864 ssh2
+Dec  7 14:22:47 webserver01 sshd[20832]: Connection closed by invalid user support 203.0.113.66 port 59864 [preauth]
+Dec  7 14:22:52 webserver01 sshd[20859]: Invalid user git from 203.0.113.66 port 58893
+Dec  7 14:22:52 webserver01 sshd[20859]: Failed password for invalid user git from 203.0.113.66 port 58893 ssh2
+Dec  7 14:22:53 webserver01 sshd[20859]: Connection closed by invalid user git 203.0.113.66 port 58893 [preauth]
+Dec  7 14:22:59 webserver01 sshd[20878]: Failed password for root from 203.0.113.66 port 41454 ssh2
+Dec  7 14:23:00 webserver01 sshd[20878]: Connection closed by authenticating user root 203.0.113.66 port 41454 [preauth]
+Dec  7 14:23:08 webserver01 sshd[20881]: Invalid user admin from 203.0.113.66 port 57036
+Dec  7 14:23:08 webserver01 sshd[20881]: Failed password for invalid user admin from 203.0.113.66 port 57036 ssh2
+Dec  7 14:23:09 webserver01 sshd[20881]: Connection closed by invalid user admin 203.0.113.66 port 57036 [preauth]
+Dec  7 14:23:15 webserver01 sshd[20907]: Invalid user mysql from 203.0.113.66 port 54132
+Dec  7 14:23:15 webserver01 sshd[20907]: Failed password for invalid user mysql from 203.0.113.66 port 54132 ssh2
+Dec  7 14:23:16 webserver01 sshd[20907]: Connection closed by invalid user mysql 203.0.113.66 port 54132 [preauth]
+Dec  7 14:23:21 webserver01 sshd[20931]: Invalid user test from 203.0.113.66 port 60419
+Dec  7 14:23:21 webserver01 sshd[20931]: Failed password for invalid user test from 203.0.113.66 port 60419 ssh2
+Dec  7 14:23:22 webserver01 sshd[20931]: Connection closed by invalid user test 203.0.113.66 port 60419 [preauth]
+Dec  7 14:23:29 webserver01 sshd[20941]: Failed password for root from 203.0.113.66 port 63584 ssh2
+Dec  7 14:23:30 webserver01 sshd[20941]: Connection closed by authenticating user root 203.0.113.66 port 63584 [preauth]
+Dec  7 14:30:00 webserver01 CRON[20448]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 14:30:01 webserver01 CRON[20448]: pam_unix(cron:session): session closed for user root
+Dec  7 14:31:14 webserver01 sshd[20083]: Accepted password for bob from 192.0.2.25 port 48238 ssh2
+Dec  7 14:31:14 webserver01 sshd[20083]: pam_unix(sshd:session): session opened for user bob(uid=1007) by (uid=0)
+Dec  7 14:31:15 webserver01 systemd-logind[612]: New session 283 of user bob.
+Dec  7 14:34:06 webserver01 sshd[20047]: Received disconnect from 192.0.2.25 port 52608:11: disconnected by user
+Dec  7 14:34:06 webserver01 sshd[20047]: Disconnected from user bob 192.0.2.25 port 52608
+Dec  7 14:34:06 webserver01 sshd[20047]: pam_unix(sshd:session): session closed for user bob
+Dec  7 14:34:07 webserver01 systemd-logind[612]: Session 247 logged out. Waiting for processes to exit.
+Dec  7 15:15:00 webserver01 CRON[20486]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 15:15:01 webserver01 CRON[20486]: pam_unix(cron:session): session closed for user root
+Dec  7 15:46:14 webserver01 sshd[20083]: Received disconnect from 192.0.2.25 port 48238:11: disconnected by user
+Dec  7 15:46:14 webserver01 sshd[20083]: Disconnected from user bob 192.0.2.25 port 48238
+Dec  7 15:46:14 webserver01 sshd[20083]: pam_unix(sshd:session): session closed for user bob
+Dec  7 15:46:15 webserver01 systemd-logind[612]: Session 283 logged out. Waiting for processes to exit.
+Dec  7 16:00:00 webserver01 CRON[20498]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 16:00:01 webserver01 CRON[20498]: pam_unix(cron:session): session closed for user root
+Dec  7 16:30:00 webserver01 CRON[20511]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 16:30:01 webserver01 CRON[20511]: pam_unix(cron:session): session closed for user root
+Dec  7 17:00:00 webserver01 CRON[20540]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 17:00:01 webserver01 CRON[20540]: pam_unix(cron:session): session closed for user root
+Dec  7 17:30:00 webserver01 CRON[20554]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  7 17:30:01 webserver01 CRON[20554]: pam_unix(cron:session): session closed for user root
