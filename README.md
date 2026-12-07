@@ -7,20 +7,23 @@ Reads a server login log and tells you if someone is trying to break in by guess
 This is the real output of `python detector.py sample_auth.log`:
 
 ```
-BRUTE-FORCE LOGIN REPORT
-============================================================
-Rule: 5 or more failed logins from one IP within 10 minutes
-Failed logins read:   26
-Suspicious IPs found: 1
+==============================================================================
+                 BRUTE-FORCE LOGIN REPORT  -  sample_auth.log
+==============================================================================
+SUMMARY: 1 IP address flagged (2 IPs had failed logins, 26 in total).
+Rule:    5 or more failed logins from one IP within 10 minutes.
 
-INCIDENT 1: 203.0.113.66
-------------------------------------------------------------
-  Total:          20 failed logins
-  First seen:     07 Dec 2026 14:21:04
-  Last seen:      07 Dec 2026 14:23:29
-  Lasted:         2 min 25 s
-  Busiest burst:  20 failures within 10 minutes, from 07 Dec 2026 14:21:04
-  Usernames tried (13): root (5), admin (3), test (2), oracle (1), ubuntu (1), user (1), postgres (1), guest (1), ftpuser (1), pi (1), support (1), git (1), mysql (1)
+FLAGGED IP ADDRESSES
+  IP address    Failures  In 10 min  First seen       Last seen        Lasted
+  ------------  --------  ---------  ---------------  ---------------  ------
+  203.0.113.66        20         20  07 Dec 14:21:04  07 Dec 14:23:29  2m 25s
+
+USERNAMES TRIED (most tried first)
+  203.0.113.66 (13 names): root (5), admin (3), test (2), oracle (1),
+                           ubuntu (1), user (1), postgres (1), guest (1),
+                           ftpuser (1), pi (1), support (1), git (1),
+                           mysql (1)
+==============================================================================
 ```
 
 ## How to run it

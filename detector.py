@@ -1,6 +1,7 @@
 """Brute-force login detector: reads a Linux SSH auth log and flags suspicious IPs."""
 
 import argparse
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -88,44 +89,103 @@ def find_incidents(failures, threshold=5, window_minutes=10):
     return incidents
 
 
-TIME_FORMAT = "%d %b %Y %H:%M:%S"
+REPORT_WIDTH = 78
 
 
-def _duration(delta):
+SHORT_TIME_FORMAT = "%d %b %H:%M:%S"
+
+
+def _summary_line(flagged, total_failures, total_ips):
+    if flagged == 0:
+        verdict = "No IP addresses flagged"
+    elif flagged == 1:
+        verdict = "1 IP address flagged"
+    else:
+        verdict = f"{flagged} IP addresses flagged"
+    if total_ips is None:
+        detail = f"{total_failures} failed logins read"
+    else:
+        ip_word = "IP" if total_ips == 1 else "IPs"
+        detail = f"{total_ips} {ip_word} had failed logins, {total_failures} in total"
+    return f"SUMMARY: {verdict} ({detail})."
+
+
+def _short_duration(delta):
     minutes, seconds = divmod(int(delta.total_seconds()), 60)
-    return f"{minutes} min {seconds} s"
+    hours, minutes = divmod(minutes, 60)
+    if hours:
+        return f"{hours}h {minutes:02d}m"
+    return f"{minutes}m {seconds:02d}s"
 
 
-def format_report(incidents, total_failures, threshold=5, window_minutes=10):
+def _wrap_items(heading, items, width):
+    """Wrap a list of items after `heading`, never splitting an item in two."""
+    indent = " " * len(heading)
+    lines, current = [], heading
+    for index, item in enumerate(items):
+        piece = item + ("," if index < len(items) - 1 else "")
+        if current not in (heading, indent) and len(current) + 1 + len(piece) > width:
+            lines.append(current)
+            current = indent
+        current += piece if current in (heading, indent) else " " + piece
+    lines.append(current)
+    return lines
+
+
+def _table(headers, rows, right_aligned):
+    """Line up rows in columns; columns listed in `right_aligned` hug the right."""
+    widths = [max(len(str(cell)) for cell in column) for column in zip(headers, *rows)]
+
+    def format_row(cells):
+        parts = []
+        for index, (cell, width) in enumerate(zip(cells, widths)):
+            cell = str(cell)
+            parts.append(cell.rjust(width) if index in right_aligned else cell.ljust(width))
+        return "  " + "  ".join(parts).rstrip()
+
+    return [format_row(headers),
+            format_row(["-" * width for width in widths]),
+            *(format_row(row) for row in rows)]
+
+
+def format_report(incidents, total_failures, threshold=5, window_minutes=10,
+                  total_ips=None, log_name=None):
     """Build the plain-text incident report."""
+    title = "BRUTE-FORCE LOGIN REPORT"
+    if log_name:
+        title += f"  -  {log_name}"
     lines = [
-        "BRUTE-FORCE LOGIN REPORT",
-        "=" * 60,
-        f"Rule: {threshold} or more failed logins from one IP within "
-        f"{window_minutes} minutes",
-        f"Failed logins read:   {total_failures}",
-        f"Suspicious IPs found: {len(incidents)}",
+        "=" * REPORT_WIDTH,
+        title.center(REPORT_WIDTH).rstrip(),
+        "=" * REPORT_WIDTH,
+        _summary_line(len(incidents), total_failures, total_ips),
+        f"Rule:    {threshold} or more failed logins from one IP within "
+        f"{window_minutes} minutes.",
     ]
     if not incidents:
-        lines += ["", "No suspicious activity found."]
+        lines += ["", "No suspicious activity found.", "=" * REPORT_WIDTH]
+        return "\n".join(lines)
 
-    for number, incident in enumerate(incidents, start=1):
+    headers = ["IP address", "Failures", f"In {window_minutes} min",
+               "First seen", "Last seen", "Lasted"]
+    rows = []
+    for incident in incidents:
         first = incident.failures[0].time
         last = incident.failures[-1].time
+        rows.append([incident.ip, len(incident.failures), incident.peak_count,
+                     first.strftime(SHORT_TIME_FORMAT), last.strftime(SHORT_TIME_FORMAT),
+                     _short_duration(last - first)])
+    lines += ["", "FLAGGED IP ADDRESSES",
+              *_table(headers, rows, right_aligned={1, 2, 5})]
+
+    lines += ["", "USERNAMES TRIED (most tried first)"]
+    for incident in incidents:
         users = Counter(f.user for f in incident.failures).most_common()
-        user_list = ", ".join(f"{name} ({count})" for name, count in users)
-        lines += [
-            "",
-            f"INCIDENT {number}: {incident.ip}",
-            "-" * 60,
-            f"  Total:          {len(incident.failures)} failed logins",
-            f"  First seen:     {first.strftime(TIME_FORMAT)}",
-            f"  Last seen:      {last.strftime(TIME_FORMAT)}",
-            f"  Lasted:         {_duration(last - first)}",
-            f"  Busiest burst:  {incident.peak_count} failures within "
-            f"{window_minutes} minutes, from {incident.peak_start.strftime(TIME_FORMAT)}",
-            f"  Usernames tried ({len(users)}): {user_list}",
-        ]
+        items = [f"{name} ({count})" for name, count in users]
+        name_word = "name" if len(users) == 1 else "names"
+        heading = f"  {incident.ip} ({len(users)} {name_word}): "
+        lines += _wrap_items(heading, items, REPORT_WIDTH)
+    lines.append("=" * REPORT_WIDTH)
     return "\n".join(lines)
 
 
@@ -146,7 +206,9 @@ def main(argv=None):
         return 1
 
     incidents = find_incidents(failures, args.threshold, args.window)
-    print(format_report(incidents, len(failures), args.threshold, args.window))
+    print(format_report(incidents, len(failures), args.threshold, args.window,
+                        total_ips=len(count_by_ip(failures)),
+                        log_name=os.path.basename(args.logfile)))
     return 0
 
 

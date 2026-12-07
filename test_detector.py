@@ -167,27 +167,73 @@ class TestFindIncidents(unittest.TestCase):
 class TestReport(unittest.TestCase):
     def setUp(self):
         failures = read_failed_logins("sample_auth.log", year=2026)
-        self.report = format_report(find_incidents(failures), total_failures=len(failures))
+        self.failures = failures
+        self.report = format_report(find_incidents(failures), total_failures=len(failures),
+                                    total_ips=2, log_name="sample_auth.log")
+        self.lines = self.report.splitlines()
 
     def test_report_names_attacker_but_not_emma(self):
         self.assertIn("203.0.113.66", self.report)
         self.assertNotIn("198.51.100.77", self.report)
 
+    def test_report_has_clear_title(self):
+        self.assertIn("BRUTE-FORCE LOGIN REPORT  -  sample_auth.log", self.lines[1])
+        self.assertTrue(self.lines[0].startswith("====="))
+        self.assertTrue(self.lines[2].startswith("====="))
+
+    def test_one_line_summary(self):
+        summaries = [line for line in self.lines if line.startswith("SUMMARY:")]
+        self.assertEqual(summaries, [
+            "SUMMARY: 1 IP address flagged (2 IPs had failed logins, 26 in total).",
+        ])
+
+    def test_summary_wording_for_none_and_many(self):
+        self.assertIn("SUMMARY: No IP addresses flagged",
+                      format_report([], total_failures=3, total_ips=1))
+        two = find_incidents(self.failures, threshold=1)
+        self.assertIn("SUMMARY: 2 IP addresses flagged",
+                      format_report(two, total_failures=26, total_ips=2))
+
     def test_report_shows_key_facts(self):
-        self.assertIn("Suspicious IPs found: 1", self.report)
-        self.assertIn("Failed logins read:   26", self.report)
-        self.assertIn("20 failed logins", self.report)
-        self.assertIn("07 Dec 2026 14:21:04", self.report)   # first seen
-        self.assertIn("07 Dec 2026 14:23:29", self.report)   # last seen
-        self.assertIn("2 min 25 s", self.report)             # how long it lasted
-        self.assertIn("root (5)", self.report)               # most-tried username
+        row = next(line for line in self.lines if line.strip().startswith("203.0.113.66 "))
+        self.assertEqual(row.split(), ["203.0.113.66", "20", "20",
+                                       "07", "Dec", "14:21:04",    # first seen
+                                       "07", "Dec", "14:23:29",    # last seen
+                                       "2m", "25s"])               # how long it lasted
+        self.assertIn("root (5)", self.report)                     # most-tried username
+
+    def test_table_columns_line_up(self):
+        # Every row of the table starts each column at the same position.
+        report = format_report(find_incidents(self.failures, threshold=1),
+                               total_failures=26, total_ips=2)
+        lines = report.splitlines()
+        start = lines.index("FLAGGED IP ADDRESSES") + 1
+        header, divider, *rows = lines[start:start + 4]
+        for column in ("Failures", "First seen", "Last seen"):
+            position = header.index(column)
+            self.assertEqual(divider[position], "-")
+            self.assertEqual(divider[position - 1], " ")
+        # Right-aligned columns end at the same place in every row.
+        for row in rows:
+            self.assertEqual(len(row), len(header))
+
+    def test_no_line_is_wider_than_the_title_bar(self):
+        report = format_report(find_incidents(self.failures, threshold=1),
+                               total_failures=26, total_ips=2, log_name="sample_auth.log")
+        for line in report.splitlines():
+            self.assertLessEqual(len(line), 78, line)
+
+    def test_usernames_are_never_split_across_lines(self):
+        # A split entry would leave "guest" on one line and "(1)" on the next.
+        for line in self.lines:
+            self.assertFalse(line.lstrip().startswith("("), line)
 
     def test_report_states_the_rule(self):
         self.assertIn("5 or more failed logins from one IP within 10 minutes", self.report)
 
     def test_report_with_nothing_flagged(self):
         report = format_report([], total_failures=3)
-        self.assertIn("Suspicious IPs found: 0", report)
+        self.assertIn("No IP addresses flagged", report)
         self.assertIn("No suspicious activity", report)
 
     def test_main_prints_report(self):
@@ -202,7 +248,7 @@ class TestReport(unittest.TestCase):
         output = io.StringIO()
         with redirect_stdout(output):
             main(["sample_auth.log", "--threshold", "30"])
-        self.assertIn("Suspicious IPs found: 0", output.getvalue())
+        self.assertIn("SUMMARY: No IP addresses flagged", output.getvalue())
 
     def test_main_missing_file(self):
         output = io.StringIO()
