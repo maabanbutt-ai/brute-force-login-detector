@@ -3,7 +3,17 @@
 import unittest
 from datetime import datetime
 
-from detector import FailedLogin, parse_failed_logins, read_failed_logins
+from detector import (
+    FailedLogin,
+    count_by_ip,
+    parse_failed_logins,
+    read_failed_logins,
+)
+
+
+def at(minute, second=0):
+    """Handy helper: a time on 7 Dec 2026 at 14:mm:ss."""
+    return datetime(2026, 12, 7, 14, minute, second)
 
 
 class TestParseFailedLogins(unittest.TestCase):
@@ -64,6 +74,24 @@ class TestSampleLog(unittest.TestCase):
     def test_no_other_ips(self):
         ips = {f.ip for f in self.failures}
         self.assertEqual(ips, {"203.0.113.66", "198.51.100.77"})
+
+
+class TestCountByIp(unittest.TestCase):
+    def test_empty_list(self):
+        self.assertEqual(count_by_ip([]), {})
+
+    def test_counts_each_ip(self):
+        failures = [
+            FailedLogin(at(0), "root", "203.0.113.1"),
+            FailedLogin(at(1), "admin", "203.0.113.1"),
+            FailedLogin(at(2), "bob", "192.0.2.5"),
+        ]
+        self.assertEqual(count_by_ip(failures), {"203.0.113.1": 2, "192.0.2.5": 1})
+
+    def test_sample_log_counts(self):
+        failures = read_failed_logins("sample_auth.log", year=2026)
+        self.assertEqual(count_by_ip(failures),
+                         {"203.0.113.66": 20, "198.51.100.77": 6})
 
 
 if __name__ == "__main__":

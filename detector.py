@@ -1,6 +1,7 @@
 """Brute-force login detector: reads a Linux SSH auth log and flags suspicious IPs."""
 
 import re
+from collections import Counter
 from datetime import datetime
 from typing import NamedTuple
 
@@ -40,3 +41,8 @@ def read_failed_logins(path, year=None):
     """Open the log file at `path` and return its failed logins."""
     with open(path, encoding="utf-8", errors="replace") as log_file:
         return parse_failed_logins(log_file, year=year)
+
+
+def count_by_ip(failures):
+    """Return {ip: number of failed logins} for a list of FailedLogin."""
+    return dict(Counter(f.ip for f in failures))
